@@ -1,0 +1,11 @@
+{
+  "artifact": "west-app.aab",
+  "buildId": "bwestwelcome3",
+  "buildType": "aab",
+  "certSha256": "CEFF08CF3EC70F922D2E978D13E68CB04DA2C2AC024EB524266881285D2DAB7E",
+  "commit": "f1d97c2e5f0562b64e6d3975cd060fd6a48360d0",
+  "message": "Build finished and signature verified.",
+  "runUrl": "https://github.com/ianwest09/west-welcome/actions/runs/50870235514",
+  "status": "success",
+  "updatedAt": "2026-12-21T18:33:31.885434+00:00"
+}
