@@ -184,7 +184,9 @@ jobs:
             "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs "$APK" > "$RUNNER_TEMP/apksigner.txt" 2>&1 || { cat "$RUNNER_TEMP/apksigner.txt"; exit 1; }
             cat "$RUNNER_TEMP/apksigner.txt"
             if [ -n "${EXPECTED_CERT_SHA256}" ]; then
-              if ! grep -Fq "${EXPECTED_CERT_SHA256}" "$RUNNER_TEMP/apksigner.txt"; then
+              # apksigner prints lowercase hex; stored fingerprint is uppercase.
+              EXPECTED_LOWER="$(printf '%s' "${EXPECTED_CERT_SHA256}" | tr '[:upper:]' '[:lower:]')"
+              if ! grep -Fq "${EXPECTED_LOWER}" "$RUNNER_TEMP/apksigner.txt"; then
                 echo "::error::APK certificate does not match WEST_CERT_SHA256. Signing was refused."
                 exit 1
               fi
